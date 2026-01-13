@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <meta name="theme-color" content="#0f766e">
+  <title>Construction Rate Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Construction Rate Calculator</h1>
+    <p class="subtitle">Quick unit-rate & cost breakdown (offline-capable)</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Project / Item</h2>
+      <div class="grid">
+        <label>Item name
+          <input id="itemName" type="text" placeholder="e.g., 150mm RC slab per m²">
+        </label>
+        <label>Quantity (Q)
+          <input id="qty" type="number" step="0.01" placeholder="e.g., area in m²">
+        </label>
+        <label>Unit
+          <select id="unit">
+            <option value="m2">m²</option>
+            <option value="m">m</option>
+            <option value="item">item</option>
+            <option value="m3">m³</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Direct Costs</h2>
+      <div class="grid">
+        <label>Material cost (RM)
+          <input id="materials" type="number" step="0.01" placeholder="Total materials">
+        </label>
+        <label>Labour hours (h)
+          <input id="labourHours" type="number" step="0.01" placeholder="e.g., 24">
+        </label>
+        <label>Labour rate (RM/h)
+          <input id="labourRate" type="number" step="0.01" placeholder="e.g., 18">
+        </label>
+        <label>Equipment cost (RM)
+          <input id="equipment" type="number" step="0.01" placeholder="Plant / tools">
+        </label>
+        <label>Subcontract cost (RM)
+          <input id="subcontract" type="number" step="0.01" placeholder="If applicable">
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Markups</h2>
+      <div class="grid">
+        <label>Overheads (%)
+          <input id="overheadsPct" type="number" step="0.01" placeholder="e.g., 10">
+        </label>
+        <label>Profit (%)
+          <input id="profitPct" type="number" step="0.01" placeholder="e.g., 8">
+        </label>
+        <label>Contingency (%)
+          <input id="contingencyPct" type="number" step="0.01" placeholder="e.g., 5">
+        </label>
+        <label>Tax / SST (%)
+          <input id="taxPct" type="number" step="0.01" placeholder="e.g., 6">
+        </label>
+      </div>
+    </section>
+
+    <section class="actions">
+      <button id="calcBtn">Calculate</button>
+      <button id="resetBtn" class="secondary">Reset</button>
+      <button id="saveBtn" class="secondary">Save entry</button>
+    </section>
+
+    <section class="card results">
+      <h2>Results</h2>
+      <div id="results">
+        <div class="row"><span>Direct cost:</span><span id="directCost">RM 0.00</span></div>
+        <div class="row"><span>Overheads:</span><span id="overheads">RM 0.00</span></div>
+        <div class="row"><span>Profit:</span><span id="profit">RM 0.00</span></div>
+        <div class="row"><span>Contingency:</span><span id="contingency">RM 0.00</span></div>
+        <div class="row"><span>Tax:</span><span id="tax">RM 0.00</span></div>
+        <hr />
+        <div class="row total"><span>Total cost (TC):</span><span id="totalCost">RM 0.00</span></div>
+        <div class="row"><span>Unit rate (UR = TC / Q):</span><span id="unitRate">RM 0.00 per unit</span></div>
+      </div>
+    </section>
+
+    <section class="card saved">
+      <h2>Saved Entries (local)</h2>
+      <div id="savedList"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made by Amal with M365 Copilot • Works offline • Install via browser menu</p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js');
+      });
+    }
+  </script>
+</body>
+</html>

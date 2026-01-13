@@ -1,0 +1,13 @@
+{
+  "name": "Construction Rate Calculator",
+  "short_name": "RateCalc",
+  "description": "Unit-rate and total cost calculator for construction works.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0b1215",
+  "theme_color": "#0f766e",
+  "icons": [
+    {"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
